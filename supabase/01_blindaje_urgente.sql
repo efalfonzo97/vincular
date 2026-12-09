@@ -12,6 +12,10 @@ begin;
 -- (cualquier centro o profesional) lea, edite y borre las solicitudes de TODOS los centros,
 -- incluido el motivo de consulta. La reemplazamos por "cada centro ve solo las suyas".
 drop policy if exists staff_gestiona_solicitudes on public.solicitudes_turno_publico;
+-- (se puede correr más de una vez: primero borra lo que este mismo script crea)
+drop policy if exists stp_sel on public.solicitudes_turno_publico;
+drop policy if exists stp_upd on public.solicitudes_turno_publico;
+drop policy if exists stp_del on public.solicitudes_turno_publico;
 
 create policy stp_sel on public.solicitudes_turno_publico
   for select to authenticated
